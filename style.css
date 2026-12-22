@@ -2180,3 +2180,16 @@ main {
 .ad-band-line a:hover { color: #C49A3C; }
 .ad-band-line a:focus-visible { outline: 2px solid #C49A3C; outline-offset: 3px; }
 .ad-band img { display: block; max-width: 100%; height: auto; margin: 10px auto 0; }
+
+/* ── STORY PAGES ON A PHONE ──────────────────────────────────
+   Stories 0001, 0002 and 0004 put class "article-body" on <body>,
+   so ".article-body p" also reached the masthead tagline and the
+   footer lines and set them at story size: the tagline alone was
+   414px wide on a 375px phone. These put the shared values back.
+   A video frame takes the width of the page and keeps its shape. */
+.article-body .masthead-tagline { font-size: 0.62rem; line-height: 1.6; color: #C49A3C; margin-bottom: 0; }
+.article-body .site-footer p    { margin-bottom: 0; }
+.article-body .footer-mission   { font-size: 0.82rem; line-height: 1.6; color: #666; }
+.article-body .footer-parent    { font-size: 0.62rem; line-height: 1.6; color: #555; }
+.article-body .footer-legal     { font-size: 0.62rem; line-height: 1.6; color: #444; }
+.article-body iframe[src*="youtube"] { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9; }
