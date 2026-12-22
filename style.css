@@ -144,6 +144,20 @@ a   { color: inherit; text-decoration: none; }
 .masthead-nav a.nav-dim      { color: #555; }
 .masthead-nav a.nav-dim:hover{ color: #C49A3C; border-bottom-color: #C49A3C; }
 
+/* A section that is planned and has no page yet (Events). Not a link, so it
+   cannot be a dead one; the media page header shows the same thing as .mx-soon. */
+.masthead-nav .nav-soon {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #777;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.masthead-nav .nav-soon small { font-size: 0.82em; letter-spacing: 0.12em; color: #8a8a8a; }
+
 /* thin rule below nav */
 .masthead-bottom-rule { border-top: 1px solid #1F1F1F; margin-bottom: 0; }
 
@@ -742,6 +756,7 @@ main {
 @media (max-width: 480px) {
   .masthead-logo { height: 40px; }
   .masthead-nav a { font-size: 0.65rem; gap: 12px; }
+  .masthead-nav .nav-soon { font-size: 0.65rem; }
 }
 
 /* ── Reduced motion ───────────────────────────────────────── */
@@ -2128,3 +2143,40 @@ main {
    it (12.5% black top and bottom). On a portrait card, cover scales by
    height so the bars survive; oversize the image and crop them off. */
 .app-card img { top: -16.7%; height: 133.4%; }
+
+/* ── ADVERTISEMENT BAND ──────────────────────────────────────
+   One per page, above the footer or after a story has ended,
+   never inside a story. A dashed frame and the word
+   ADVERTISEMENT, so it cannot be taken for a story card. A booked
+   advertisement is words, a link and at most one picture; outbound
+   links carry rel="sponsored nofollow".
+   Rules: https://cadenzaarthouse.com/how-we-are-paid.html */
+.ad-band {
+  max-width: 720px;
+  margin: 56px auto 48px;
+  padding: 14px 20px 18px;
+  border: 1px dashed rgba(240, 237, 230, 0.5);
+  background: transparent;
+  text-align: center;
+  box-sizing: border-box;
+}
+@media (max-width: 760px) { .ad-band { margin-left: 20px; margin-right: 20px; } }
+.ad-band-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.24em;
+  color: #A8A49C;
+  margin: 0 0 8px;
+}
+.ad-band-line {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #F0EDE6;
+  margin: 0;
+}
+.ad-band-line a { color: #F0EDE6; text-decoration: underline; text-underline-offset: 3px; }
+.ad-band-line a:hover { color: #C49A3C; }
+.ad-band-line a:focus-visible { outline: 2px solid #C49A3C; outline-offset: 3px; }
+.ad-band img { display: block; max-width: 100%; height: auto; margin: 10px auto 0; }
