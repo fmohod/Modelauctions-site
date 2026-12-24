@@ -12,8 +12,13 @@
   <meta property="og:title" content="Model Auctions | Talent. Photography. Creative Industry.">
   <meta property="og:description" content="Model Auctions is Houston's talent and photography network: runway coverage, features on models and designers, and a place to apply as a model or book a photographer.">
   <meta property="og:url" content="https://modelauctions.net/">
-  <meta property="og:image" content="https://modelauctions.net/assets/logo.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://modelauctions.net/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Model Auctions logo in gold above the name Model Auctions and the words Talent, Photography, Creative Industry.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://modelauctions.net/assets/share.jpg">
+  <meta name="twitter:image:alt" content="The Model Auctions logo in gold above the name Model Auctions and the words Talent, Photography, Creative Industry.">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -156,6 +161,7 @@
                    || '';
         const date  = doc.querySelector('meta[name="date"]')?.content || '';
         const label = doc.querySelector('meta[name="card-label"]')?.content || '';
+        const alt   = (doc.querySelector('meta[property="og:image:alt"]')?.content || title).replace(/"/g, '&quot;');
 
         // Thumb: check jpg → png → fall back to placeholder
         let thumb = PLACEHOLDER;
@@ -170,7 +176,7 @@
           } catch {}
         }
 
-        return { folder, title, desc, date, thumb, url, label };
+        return { folder, title, desc, date, thumb, url, label, alt };
       } catch {
         return { folder, title: `Feature ${folder}`, desc: '', date: '', thumb: PLACEHOLDER, url: `${BASE_URL}/${folder}/` };
       }
@@ -191,7 +197,7 @@
         <article class="card card-${index + 1}" style="animation-delay:${index * 0.12}s">
           <a href="${meta.url}" class="card-image-link">
             <div class="card-image">
-              <img src="${meta.thumb}" alt="${meta.title}" loading="lazy">
+              <img src="${meta.thumb}" alt="${meta.alt || meta.title}" loading="lazy">
               <div class="card-label">${meta.label || CARD_LABELS[index] || 'Featured'}</div>
             </div>
           </a>

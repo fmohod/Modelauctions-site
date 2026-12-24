@@ -68,6 +68,10 @@ share image lost 8% off each side and clipped its own title (owner's note, 2026-
 30% of the width and 15% of the height there), and inside the middle 84% of the height, since the
 same file is the share image and social sites crop it to about 1.91:1 from the center.
 
+**Every story needs `og:image:alt`**: say what is in the picture, and any words printed on it. The home page card reads
+its picture description from that tag. Pages that are not stories share `assets/share.jpg` (1200x630); the logo file
+itself is black on transparent and vanishes on a dark preview.
+
 **`.assetsignore` keeps the checkout out of the site.** The Worker serves the repo root, so without
 it `.git/`, these `.md` files and the generated `wrangler.jsonc` are public pages (they were until
 2026-11-22). `robots.txt` names the sitemap; Cloudflare adds its managed block above it.
