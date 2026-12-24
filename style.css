@@ -533,20 +533,37 @@ main {
   text-transform: uppercase;
 }
 
-.footer-parent {
+/* Footer links are read and pressed on phones: 16px type with 12px above
+   and below makes each about 50px tall. Each wraps as a whole link. */
+.footer-parent,
+.footer-links {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 1rem;
+  line-height: 1.6;
   letter-spacing: 0.1em;
-  color: #555;
+  color: #8a8a8a;
   text-transform: uppercase;
 }
 
-.footer-parent a {
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 32px;
+}
+
+.footer-parent a,
+.footer-links a {
+  display: inline-block;
+  padding: 12px 0;
   color: #C49A3C;
+  text-decoration: underline;
+  text-underline-offset: 4px;
   transition: color 0.2s;
 }
 
-.footer-parent a:hover { color: #F0EDE6; }
+.footer-parent a:hover,
+.footer-links a:hover { color: #F0EDE6; }
 
 
 /* ── ARTICLE PAGE ─────────────────────────────────────────── */
@@ -2186,7 +2203,7 @@ main {
 .article-body .masthead-tagline { font-size: 0.62rem; line-height: 1.6; color: #C49A3C; margin-bottom: 0; }
 .article-body .site-footer p    { margin-bottom: 0; }
 .article-body .footer-mission   { font-size: 0.82rem; line-height: 1.6; color: #666; }
-.article-body .footer-parent    { font-size: 0.62rem; line-height: 1.6; color: #555; }
+.article-body .footer-parent    { font-size: 1rem; line-height: 1.6; color: #8a8a8a; }
 .article-body .footer-legal     { font-size: 0.62rem; line-height: 1.6; color: #444; }
 .article-body iframe[src*="youtube"] { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9; }
 

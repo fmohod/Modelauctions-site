@@ -89,7 +89,7 @@ html.media-html { background: #0D0D0D; color-scheme: dark; }
 
 .mx-back:focus-visible, .mx-menu-btn:focus-visible, .mx-close:focus-visible,
 .mx-brand:focus-visible, .mx-nav a:focus-visible, .mx-aside a:focus-visible,
-.mx-footer-links a:focus-visible, .mx-footer-legal a:focus-visible { outline: 2px solid #C49A3C; outline-offset: 3px; }
+.mx-footer-links a:focus-visible, .mx-footer-parent a:focus-visible { outline: 2px solid #C49A3C; outline-offset: 3px; }
 
 .mx-brand { display: inline-flex; align-items: center; gap: 12px; color: #F0EDE6; }
 
@@ -235,12 +235,14 @@ html.mx-open .mx-drawer { transform: none; visibility: visible; transition: tran
   color: #F0EDE6;
 }
 
-.mx-footer-links { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+/* 16px type with 12px above and below: each link is about 50px tall, easy to press on a phone */
+.mx-footer-links { display: flex; flex-wrap: wrap; gap: 0 32px; }
 
 .mx-footer-links a {
-  padding: 8px 0;
+  padding: 12px 0;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 1rem;
+  line-height: 1.6;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #C8C4BC;
@@ -257,8 +259,9 @@ html.mx-open .mx-drawer { transform: none; visibility: visible; transition: tran
   color: #8a8a8a;
 }
 
-.mx-footer-legal a { color: #C8C4BC; text-decoration: underline; text-underline-offset: 3px; }
-.mx-footer-legal a:hover { color: #C49A3C; }
+.mx-footer-parent { font-family: 'IBM Plex Mono', monospace; font-size: 1rem; line-height: 1.6; color: #8a8a8a; }
+.mx-footer-parent a { display: inline-block; padding: 12px 0; color: #C8C4BC; text-decoration: underline; text-underline-offset: 3px; }
+.mx-footer-parent a:hover { color: #C49A3C; }
 
 /* the honesty note says plainly that nothing here is a live stream: it must be readable, not a whisper */
 .media-page .media-note { color: #9a9a9a; }
