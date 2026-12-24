@@ -173,7 +173,7 @@ fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}
   let autoTimer;
 
   function fitHeight(imgEl) {
-    if (imgEl.naturalWidth && imgEl.naturalHeight) {
+    if (imgEl === imgEls[current] && imgEl.naturalWidth && imgEl.naturalHeight) {   // only the photo on show sets the height
       const ratio = imgEl.naturalHeight / imgEl.naturalWidth;
       const maxH  = window.innerHeight * 0.80;
       const h     = Math.min(wrap.offsetWidth * ratio, maxH);
