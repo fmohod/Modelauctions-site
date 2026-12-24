@@ -60,6 +60,8 @@
 .photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 2.2em 0 2.4em; }
 .photo-row figure { margin: 0; }
 .photo-row img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: #1a1a1a; }
+.article-body a:focus-visible { outline: 3px solid #C49A3C; outline-offset: 3px; }
+.article-wrap p a { color: #C49A3C; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 560px) {
   .photo-row { grid-template-columns: 1fr; gap: 22px; }
   .photo-row img { aspect-ratio: auto; }
