@@ -529,7 +529,7 @@ main {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.62rem;
   letter-spacing: 0.1em;
-  color: #444;
+  color: #8a8a8a;
   text-transform: uppercase;
 }
 
@@ -2204,7 +2204,7 @@ main {
 .article-body .site-footer p    { margin-bottom: 0; }
 .article-body .footer-mission   { font-size: 0.82rem; line-height: 1.6; color: #666; }
 .article-body .footer-parent    { font-size: 1rem; line-height: 1.6; color: #8a8a8a; }
-.article-body .footer-legal     { font-size: 0.62rem; line-height: 1.6; color: #444; }
+.article-body .footer-legal     { font-size: 0.62rem; line-height: 1.6; color: #8a8a8a; }
 .article-body iframe[src*="youtube"] { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9; }
 
 /* ── THE MENU ON SMALL SCREENS ───────────────────────────────

@@ -303,3 +303,12 @@ html.mx-open .mx-drawer { transform: none; visibility: visible; transition: tran
 @media (prefers-reduced-motion: reduce) {
   .mx-bar, .mx-scrim, .mx-drawer, .mx-nav a { transition: none; }
 }
+
+/* the smallest phones: Back, the name and Menu fit side by side with no sideways scroll */
+@media (max-width: 360px) {
+  .mx-bar-inner { padding: 0 10px; gap: 6px; }
+  .mx-back, .mx-menu-btn { padding: 0 10px; gap: 6px; letter-spacing: 0.06em; }
+  .mx-back { padding-left: 6px; }
+  .mx-brand { gap: 8px; }
+  .mx-brand-name { font-size: 1.3rem; }
+}
