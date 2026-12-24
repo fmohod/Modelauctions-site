@@ -107,6 +107,7 @@ html.media-html { background: #0D0D0D; color-scheme: dark; }
 .mx-brand-name {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 1.75rem;
+  font-weight: 400;
   letter-spacing: 0.1em;
   line-height: 1;
   white-space: nowrap;
