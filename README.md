@@ -49,5 +49,6 @@ form is not an ordinary contact form and must not be edited like one. In particu
 
 Articles (`0001/`, `0002/`) follow the same page format as CadenzaFeed; that convention is
 documented in `F:\Apps\CadenzaFeed\PUBLISHING.md`, and the record model it produces is
-`ARCHIVE_RECORD_SPEC.md` in CAMT. **Published coverage and applicant data are separate
+`ARCHIVE_RECORD_SPEC.md` in CAMT. The home page and Featured take their list of stories from
+`sitemap.xml`, so a story shows on them only once it has a line there. **Published coverage and applicant data are separate
 concerns** — see `INTAKE.md` §6.

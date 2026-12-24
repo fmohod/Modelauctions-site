@@ -122,14 +122,10 @@
   ═══════════════════════════════════════════════════════ -->
   <script>
     // ============================================================
-    // CONFIGURATION
-    // ============================================================
-    const GITHUB_USER = 'fmohod';
-    const GITHUB_REPO = 'Modelauctions-site';
+    // The list of stories is sitemap.xml: a story shows here once its line is in that file.
     // ============================================================
 
     const BASE_URL    = 'https://modelauctions.net';
-    const API_BASE    = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/`;
     const PLACEHOLDER = `${BASE_URL}/assets/placeholder.jpg`;
 
     // Live date in masthead
@@ -137,12 +133,12 @@
       new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
 
     async function getArticleFolders() {
-      const res = await fetch(API_BASE);
-      if (!res.ok) throw new Error('GitHub API fetch failed');
-      const contents = await res.json();
-      return contents
-        .filter(f => f.type === 'dir' && /^\d{4}$/.test(f.name))
-        .sort((a, b) => b.name.localeCompare(a.name));
+      const res = await fetch('/sitemap.xml');
+      if (!res.ok) throw new Error('sitemap.xml did not load');
+      const found = (await res.text()).matchAll(/<loc>[^<]*\/(\d{4})\/<\/loc>/g);
+      const names = [...new Set([...found].map(m => m[1]))];
+      if (!names.length) throw new Error('no stories in sitemap.xml');
+      return names.sort((a, b) => b.localeCompare(a)).map(name => ({ name }));
     }
 
     async function getArticleMeta(folder) {
@@ -218,15 +214,12 @@
         const top3  = folders.slice(0, 3);
         const metas = await Promise.all(top3.map(f => getArticleMeta(f.name)));
         grid.innerHTML = metas.map((m, i) => renderCard(m, i)).join('');
-
-        localStorage.setItem('modelauctions_folders', JSON.stringify(folders.map(f => f.name)));
       } catch (err) {
         grid.innerHTML = `
           <div class="error-state">
-            <p>⚠ Could not load features.</p>
-            <p class="error-detail">Make sure GITHUB_USER and GITHUB_REPO are set correctly in index.html, and that GitHub Pages is enabled on your repo.</p>
+            <p>The stories didn't load. <a href="all.html">See all features</a>.</p>
           </div>`;
-        document.getElementById('article-count').textContent = 'Config needed';
+        document.getElementById('article-count').textContent = '';
         console.error(err);
       }
     }

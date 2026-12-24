@@ -465,16 +465,11 @@ main {
 .error-state {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.8rem;
-  color: #555;
+  color: #A8A49C;
   padding: 32px 0;
   letter-spacing: 0.05em;
 }
-
-.error-detail {
-  font-size: 0.72rem;
-  margin-top: 8px;
-  color: #444;
-}
+.error-state a { color: #C49A3C; text-decoration: underline; text-underline-offset: 3px; }
 
 
 /* ── FOOTER ───────────────────────────────────────────────── */

@@ -54,8 +54,12 @@ then remove their lines from `_redirects` first, because a redirect wins over a 
 
 **A new article needs four things in the same push:** its folder, a `<url>` line in `sitemap.xml`
 (`lastmod` is the date of the last real change to that page, never a guess), `article-id` equal to
-the folder name (the slideshow reads `<id>/images` by it), and a self `canonical`. A page may name
+the folder name, and a self `canonical`. A page may name
 its homepage card with `<meta name="card-label" content="Coming Soon">`.
+
+**`sitemap.xml` is the list of stories.** The home page and Featured read it, so a story missing from it does not
+show on either, and anything that rewrites the file must keep every story's line. A slideshow's photos are listed
+in the story's own page, one `<img>` line each.
 
 **`thumb.jpg` is 16:10, because the homepage card is.** The card frame is `aspect-ratio: 16 / 10`
 with `object-fit: cover` (`style.css`, `.card-image`), so any other shape is cropped: a 1200x630

@@ -130,41 +130,36 @@
 <span>Filed under: Culture</span>
 </div>
 
-<!-- Auto slideshow — drop photos into /0001/images/ and they'll appear here automatically. -->
+<!-- Slideshow: one line for each photo, in the order they show. The script adds the count, arrows and dots. -->
+<div class="slideshow-wrap">
+  <img src="images/20260717_202729(0).jpg" class="active" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 1 of 11">
+  <img src="images/20260717_204917.jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 2 of 11" loading="lazy">
+  <img src="images/20260717_204937.jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 3 of 11" loading="lazy">
+  <img src="images/20260717_205004.jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 4 of 11" loading="lazy">
+  <img src="images/20260717_213938.jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 5 of 11" loading="lazy">
+  <img src="images/20260717_213942(0).jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 6 of 11" loading="lazy">
+  <img src="images/20260717_213947.jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 7 of 11" loading="lazy">
+  <img src="images/20260717_215920.jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 8 of 11" loading="lazy">
+  <img src="images/20260717_220041.jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 9 of 11" loading="lazy">
+  <img src="images/20260717_220043.jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 10 of 11" loading="lazy">
+  <img src="images/20260717_220108.jpg" alt="No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour — photo 11 of 11" loading="lazy">
+</div>
 <script>
 (function() {
-const GITHUB_USER = 'fmohod';
-const GITHUB_REPO = 'Modelauctions-site';
-const id = document.querySelector('meta[name="article-id"]')?.content;
-if (!id) return;
-
-fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}/images`)
-.then(r => r.ok ? r.json() : null)
-.then(files => {
-  if (!files) return;
-
-  const imgs = files
-    .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
-    .map(f => f.download_url);
-
+  const wrap = document.querySelector('.slideshow-wrap');
+  const imgs = wrap ? wrap.querySelectorAll('img') : [];
   if (!imgs.length) return;
 
-  const headline = document.querySelector('h1')?.textContent?.trim() || 'Photo';
-
-  const wrap = document.createElement('div');
-  wrap.className = 'slideshow-wrap';
-  wrap.innerHTML = `
+  wrap.insertAdjacentHTML('afterbegin', `
     <div class="slideshow-count">1 / ${imgs.length}</div>
     <button class="slideshow-arrow prev" aria-label="Previous">&#8249;</button>
     <button class="slideshow-arrow next" aria-label="Next">&#8250;</button>
-    ${imgs.map((src, i) => `<img src="${src}" class="${i === 0 ? 'active' : ''}" alt="${headline} — photo ${i + 1} of ${imgs.length}" loading="lazy">`).join('')}
+  `);
+  wrap.insertAdjacentHTML('beforeend', `
     <div class="slideshow-dots">
-      ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
+      ${[...imgs].map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
-  `;
-
-  const meta = document.querySelector('.article-meta');
-  if (meta) meta.after(wrap);
+  `);
 
   const imgEls  = wrap.querySelectorAll('img');
   const dots    = wrap.querySelectorAll('.slideshow-dots span');
@@ -227,8 +222,6 @@ fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}
   }, { passive: true });
 
   resetTimer();
-})
-.catch(() => {});
 })();
 </script>
 

@@ -132,41 +132,33 @@
 <span>Filed under: Culture</span>
 </div>
 
-<!-- Auto slideshow — drop photos into /0002/images/ and they'll appear here automatically. -->
+<!-- Slideshow: one line for each photo, in the order they show. The script adds the count, arrows and dots. -->
+<div class="slideshow-wrap">
+  <img src="images/01_room.jpg" class="active" alt="From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose — photo 1 of 8">
+  <img src="images/02_bronze-star.jpg" alt="From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose — photo 2 of 8" loading="lazy">
+  <img src="images/03_silver-sequin.jpg" alt="From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose — photo 3 of 8" loading="lazy">
+  <img src="images/04_white-halter.jpg" alt="From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose — photo 4 of 8" loading="lazy">
+  <img src="images/05_floral-walk.jpg" alt="From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose — photo 5 of 8" loading="lazy">
+  <img src="images/06_red-bouquet.jpg" alt="From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose — photo 6 of 8" loading="lazy">
+  <img src="images/07_black-gloves.jpg" alt="From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose — photo 7 of 8" loading="lazy">
+  <img src="images/08_sammy.jpg" alt="From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose — photo 8 of 8" loading="lazy">
+</div>
 <script>
 (function() {
-const GITHUB_USER = 'fmohod';
-const GITHUB_REPO = 'Modelauctions-site';
-const id = document.querySelector('meta[name="article-id"]')?.content;
-if (!id) return;
-
-fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}/images`)
-.then(r => r.ok ? r.json() : null)
-.then(files => {
-  if (!files) return;
-
-  const imgs = files
-    .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
-    .map(f => f.download_url);
-
+  const wrap = document.querySelector('.slideshow-wrap');
+  const imgs = wrap ? wrap.querySelectorAll('img') : [];
   if (!imgs.length) return;
 
-  const headline = document.querySelector('h1')?.textContent?.trim() || 'Photo';
-
-  const wrap = document.createElement('div');
-  wrap.className = 'slideshow-wrap';
-  wrap.innerHTML = `
+  wrap.insertAdjacentHTML('afterbegin', `
     <div class="slideshow-count">1 / ${imgs.length}</div>
     <button class="slideshow-arrow prev" aria-label="Previous">&#8249;</button>
     <button class="slideshow-arrow next" aria-label="Next">&#8250;</button>
-    ${imgs.map((src, i) => `<img src="${src}" class="${i === 0 ? 'active' : ''}" alt="${headline} — photo ${i + 1} of ${imgs.length}" loading="lazy">`).join('')}
+  `);
+  wrap.insertAdjacentHTML('beforeend', `
     <div class="slideshow-dots">
-      ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
+      ${[...imgs].map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
-  `;
-
-  const meta = document.querySelector('.article-meta');
-  if (meta) meta.after(wrap);
+  `);
 
   const imgEls  = wrap.querySelectorAll('img');
   const dots    = wrap.querySelectorAll('.slideshow-dots span');
@@ -229,8 +221,6 @@ fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}
   }, { passive: true });
 
   resetTimer();
-})
-.catch(() => {});
 })();
 </script>
 
