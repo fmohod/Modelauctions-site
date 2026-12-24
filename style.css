@@ -1027,8 +1027,8 @@ main {
 
 .legal-toc {
   position: sticky;
-  top: 172px;                       /* clears the sticky masthead */
-  max-height: calc(100vh - 196px);
+  top: 212px;                       /* clears the sticky masthead (195px) */
+  max-height: calc(100vh - 236px);
   overflow-y: auto;
 }
 
@@ -1076,6 +1076,7 @@ main {
   border: 1px solid #C49A3C;
   padding: 22px 26px;
   margin-bottom: 56px;
+  scroll-margin-top: 212px;
 }
 
 .legal-notice p {
@@ -1089,7 +1090,7 @@ main {
 .legal-notice p + p { margin-top: 12px; color: #C8C4BC; }
 
 /* a Part */
-.legal-part { margin-bottom: 84px; scroll-margin-top: 172px; }
+.legal-part { margin-bottom: 84px; scroll-margin-top: 212px; }
 
 .part-head {
   display: flex;
@@ -1163,7 +1164,7 @@ main {
 }
 
 /* a numbered clause */
-.clause { margin-bottom: 40px; scroll-margin-top: 172px; }
+.clause { margin-bottom: 40px; scroll-margin-top: 212px; }
 
 .clause h3 {
   display: flex;
@@ -2193,3 +2194,16 @@ main {
 .article-body .footer-parent    { font-size: 0.62rem; line-height: 1.6; color: #555; }
 .article-body .footer-legal     { font-size: 0.62rem; line-height: 1.6; color: #444; }
 .article-body iframe[src*="youtube"] { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9; }
+
+/* ── THE MENU ON SMALL SCREENS ───────────────────────────────
+   The menu wraps to more lines on a narrow screen, so a link to
+   a clause needs more room above it. On a short screen (a phone
+   on its side) the menu would hold half the window, so there it
+   scrolls away with the page. */
+@media (max-width: 700px) { .legal-part, .clause, .legal-notice { scroll-margin-top: 244px; } }
+@media (max-width: 359px) { .legal-part, .clause, .legal-notice { scroll-margin-top: 280px; } }
+@media (max-height: 500px) {
+  .masthead { position: static; }
+  .legal-toc { top: 20px; max-height: calc(100vh - 40px); }
+  .legal-part, .clause, .legal-notice { scroll-margin-top: 20px; }
+}
