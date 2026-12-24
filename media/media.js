@@ -19,6 +19,28 @@
     return 'https://i.ytimg.com/vi/' + id + '/' + (size || 'hqdefault') + '.jpg';
   };
 
+  // The big picture. Some videos have no largest size, and YouTube then sends a small gray
+  // box (120 wide). So show a size every video has, and switch to the largest once it proves
+  // real. The answer is kept per video, so the 15-second redraw never blinks. The smaller
+  // size has black bars above and below: drawn taller than the frame, they fall outside it.
+  var bigKnown = {};
+  function setBigPicture(node, id) {
+    function show(size, fit) {
+      node.style.backgroundImage = 'url(' + THUMB(id, size) + ')';
+      node.style.backgroundSize = fit;
+    }
+    node.setAttribute('data-picture', id);
+    if (bigKnown[id] === true) { show('maxresdefault', 'cover'); return; }
+    show('sddefault', 'auto 134.5%');
+    if (bigKnown[id] === false) return;
+    var big = new Image();
+    big.onload = function () {
+      bigKnown[id] = big.naturalWidth > 120;
+      if (bigKnown[id] && node.getAttribute('data-picture') === id) show('maxresdefault', 'cover');
+    };
+    big.src = THUMB(id, 'maxresdefault');
+  }
+
   var state = {
     manifest: null,
     channels: [],          // normalized: {number,id,name,tagline,lineup:[{id,title,dur,...}],total}
@@ -99,7 +121,7 @@
     var now = Date.now();
     var ch = state.channels[0];
     var pos = channelPosition(ch, now);
-    poster.style.backgroundImage = 'url(' + THUMB(pos.video.id, 'maxresdefault') + '), url(' + THUMB(pos.video.id) + ')';
+    setBigPicture(poster, pos.video.id);
     $('#poster-ch').textContent = 'CH ' + ch.number + ' · ' + ch.name;
     $('#poster-title').textContent = pos.video.title;
     $('#poster-sub').textContent = 'On now · ' + fmtDur(pos.offset) + ' in · click to join';
@@ -395,7 +417,7 @@
     var feat = shown[0];
     var fpos = channelPosition(feat, now);
     var bb = el('div', 'app-billboard');
-    bb.style.backgroundImage = 'url(' + THUMB(fpos.video.id, 'maxresdefault') + '), url(' + THUMB(fpos.video.id) + ')';
+    setBigPicture(bb, fpos.video.id);
     var bbInner = el('div', 'app-billboard-inner');
     bbInner.appendChild(el('span', 'app-billboard-mark'));
     var bbText = el('div', 'app-billboard-text');
