@@ -1639,6 +1639,8 @@ main {
   aspect-ratio: 16 / 10;
   border: 1px solid #2A2A2A;
   background: #111 center / cover no-repeat;
+  /* A video's own picture has black bands above and below; this keeps the top one out of the card. */
+  background-position: center 76%;
   padding: 0;
   cursor: pointer;
   text-align: left;
