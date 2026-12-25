@@ -5,7 +5,7 @@
    Nothing here streams. Each channel is a lineup of published
    YouTube videos that loops forever against a fixed epoch, so
    every visitor computes the same "what is on right now" from
-   the clock alone — no server, no state. Nothing loads from
+   the clock alone — no server, no state. No video loads from
    YouTube until someone clicks; until then the page is poster
    images and arithmetic.
 
@@ -19,25 +19,40 @@
     return 'https://i.ytimg.com/vi/' + id + '/' + (size || 'hqdefault') + '.jpg';
   };
 
-  // The big picture. Some videos have no largest size, and YouTube then sends a small gray
-  // box (120 wide). So show a size every video has, and switch to the largest once it proves
-  // real. The answer is kept per video, so the 15-second redraw never blinks. The smaller
-  // size has black bars above and below: drawn taller than the frame, they fall outside it.
+  // The big picture. For a video that has no largest size, YouTube answers with a small gray
+  // placeholder (120 wide), which must never be shown. So the first time a video comes up, the
+  // medium size, which every video has, goes up and the largest is tried behind the scenes.
+  // The answer is remembered per video, so a redraw sets the right picture at once and the
+  // picture never changes while the same video stays on.
+  // The medium size has black bars built in above and below. A frame at least as wide as the
+  // video crops them by itself; a taller frame draws the picture a little taller so they fall outside.
   var bigKnown = {};
+  function showPicture(node, id, large) {
+    node.style.backgroundImage = 'url(' + THUMB(id, large ? 'maxresdefault' : 'sddefault') + ')';
+    node.style.backgroundPosition = 'center';
+    var fit = function () {
+      var tall = node.clientHeight > 0 && node.clientWidth / node.clientHeight < 16 / 9;
+      node.style.backgroundSize = (!large && tall) ? 'auto 134.5%' : 'cover';
+    };
+    fit();
+    // A frame that is not on the page yet has no size: measure it again once it is, before it is painted.
+    if (!node.clientHeight) Promise.resolve().then(fit);
+  }
   function setBigPicture(node, id) {
-    function show(size, fit) {
-      node.style.backgroundImage = 'url(' + THUMB(id, size) + ')';
-      node.style.backgroundSize = fit;
-    }
+    var same = node.getAttribute('data-picture') === id;
     node.setAttribute('data-picture', id);
-    if (bigKnown[id] === true) { show('maxresdefault', 'cover'); return; }
-    show('sddefault', 'auto 134.5%');
-    if (bigKnown[id] === false) return;
+    if (bigKnown[id] === true) { showPicture(node, id, true); return; }
+    if (!same || bigKnown[id] === false) showPicture(node, id, false);
+    if (bigKnown[id] === false || bigKnown[id] === 'asking') return;
+    bigKnown[id] = 'asking';
     var big = new Image();
     big.onload = function () {
       bigKnown[id] = big.naturalWidth > 120;
-      if (bigKnown[id] && node.getAttribute('data-picture') === id) show('maxresdefault', 'cover');
+      if (!bigKnown[id]) return;
+      var nodes = document.querySelectorAll('[data-picture="' + id + '"]');
+      for (var i = 0; i < nodes.length; i++) showPicture(nodes[i], id, true);
     };
+    big.onerror = function () { bigKnown[id] = false; };
     big.src = THUMB(id, 'maxresdefault');
   }
 
