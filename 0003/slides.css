@@ -256,7 +256,7 @@ html.js { scroll-snap-type: y proximity; }
 .plates--list { grid-template-columns: 1fr; max-width: none; }
 .plates--list .plate-name { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
 
-.strip {                                              /* a strip of film: four empty frames, still to be cut */
+.strip {                                              /* a strip of film: four empty frames */
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
   padding: 26px 14px;
   background:

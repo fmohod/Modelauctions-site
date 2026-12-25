@@ -1,14 +1,12 @@
 /* ============================================================
    THE MEDIA PAGE'S OWN CHROME -- modelauctions.net/media/
-   (owner's ask, 2026-10-09: the same treatment as cadenzaarthouse.com/media/)
 
-   This page does not wear the site masthead any more. It has a slim dark
-   bar of its own -- a way back to the site, the brand, and a Menu that holds
-   the site's navigation -- and its own footer. The bar slides away when you
-   scroll down and returns when you scroll up (chrome.js, the same file as
-   on cadenzaarthouse.com). These rules are loaded by media/index.html only;
-   the engine's rules (the "MEDIA PAGE" sections of ../style.css) are
-   untouched, and so is media.js.
+   This page has its own slim dark bar in place of the site masthead -- a way
+   back to the site, the brand, and a Menu that holds the site's navigation --
+   and its own footer. The bar slides away when you scroll down and returns
+   when you scroll up (chrome.js). These rules are loaded by media/index.html
+   only; the player, guide, browse and app rules are the "MEDIA PAGE" sections
+   of ../style.css.
 
    Palette: this site's own, near-black #0D0D0D, off-white #F0EDE6, gold
    #C49A3C (about 7.5:1 on near-black). Controls carry words (Back, Menu,
@@ -196,7 +194,7 @@ html.mx-open .mx-drawer { transform: none; visibility: visible; transition: tran
 .mx-nav a small { display: none; }
 .mx-nav a.active small { display: inline; }
 
-/* pages that do not exist yet: shown, dimmed, and not links (as in the site's own navigation) */
+/* a section with no page: shown, dimmed, and not a link (as in the site's own navigation) */
 .mx-nav .mx-soon { color: #555; }
 .mx-nav .mx-soon small { color: #777; }
 

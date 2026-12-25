@@ -147,8 +147,8 @@ a   { color: inherit; text-decoration: none; }
 .masthead-nav a.nav-dim      { color: #555; }
 .masthead-nav a.nav-dim:hover{ color: #C49A3C; border-bottom-color: #C49A3C; }
 
-/* A section that is planned and has no page yet (Events). Not a link, so it
-   cannot be a dead one; the media page header shows the same thing as .mx-soon. */
+/* A section with no page. Not a link, so it cannot be a dead one;
+   the media page header shows the same thing as .mx-soon. */
 .masthead-nav .nav-soon {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
@@ -679,10 +679,8 @@ main {
 }
 
 /* ── AUTO SLIDESHOW (shared) ──────────────────────────────────
-   Was previously pasted as an inline <style> block into every
-   single article, drifting out of sync between them. Lives here
-   now — articles only need the <meta name="article-id"> tag and
-   the <script> block, no CSS. */
+   Shared by every article: an article needs only the
+   <meta name="article-id"> tag and the <script> block, no CSS. */
 .slideshow-wrap {
   width: 100%;
   margin: 32px 0 40px;
@@ -1278,7 +1276,7 @@ main {
 /* ── MEDIA PAGE (/media/) ─────────────────────────────────────
    The "live TV" wrapper: a stage (poster, then the YouTube player),
    a channel guide drawn against the clock, and a browse view of
-   streaming-menu rows. Contract: MEDIA.md. */
+   streaming-menu rows. */
 .media-page {
   max-width: 1160px;
   margin: 0 auto;
@@ -1805,11 +1803,10 @@ main {
 
 
 /* ── MEDIA PAGE · APP VIEW ───────────────────────────────────
-   The phone streaming-app shape (modeled on the owner's Netflix
-   screenshots, 2026-09-04): app bar with the master logo, filter
+   The phone streaming-app shape: app bar with the master logo, filter
    chips, a portrait billboard with the brand mark in its corner,
    rows of portrait cards with badges and progress, and a floating
-   bottom tab bar. Gold where the reference is red. */
+   bottom tab bar. */
 .app {
   max-width: 640px;
   margin: 0 auto;
