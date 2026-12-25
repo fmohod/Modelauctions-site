@@ -28,26 +28,21 @@
 <body class="media-body">
 
   <!-- ══════════════════════════════════════════════════════════════
-       MEDIA — the "live TV" wrapper (owner ruling, voice log 20260903-02)
-       This is the testing ground for the Cadenza Arthouse media page.
-       Since 2026-10-08 the lineup here is MODELING CONTENT ONLY (one
-       channel, the Fashion Shows playlist); everything else moved to
-       cadenzaarthouse.com/media/. A channel is a loop of YouTube-hosted videos scheduled
-       against a fixed epoch, so "what is on now" is arithmetic every
-       visitor agrees on. Three views: "Streaming" opens the guide
-       (channels against the clock, ?view=guide); "Media" opens Browse on
-       a desktop and App on a phone, decided by viewport width (owner
-       ruling 2026-09-04). Nothing is fetched from YouTube until a click.
-       Contract: ../MEDIA.md.
+       MEDIA — the "live TV" wrapper
+       The lineup here is modeling content only: one channel, the Fashion
+       Shows playlist. Everything else is at cadenzaarthouse.com/media/.
+       A channel is a loop of YouTube-hosted videos scheduled against a
+       fixed epoch, so "what is on now" is arithmetic every visitor agrees
+       on. Three views: "Streaming" opens the guide (channels against the
+       clock, ?view=guide); "Media" opens Browse on a desktop and App on a
+       phone, decided by viewport width. No video is loaded from YouTube
+       until a click.
 
-       2026-10-09 (owner's ask): like the Cadenza Arthouse media page, this
-       page no longer wears the site masthead. It carries its own slim dark
-       bar (a way back to the site, the brand, and a Menu that holds the
-       site's navigation, Media and Streaming included) and its own footer.
+       This page has its own slim dark bar (a way back to the site, the
+       brand, and a Menu that holds the site's navigation, Media and
+       Streaming included) and its own footer in place of the site masthead.
        The bar slides away when you scroll down and returns when you scroll
-       up (chrome.js, the same file as on cadenzaarthouse.com). The engine
-       (media.js) is untouched; the rules for the bar, menu and footer are in
-       chrome.css, loaded only here.
+       up. The styles for the bar, menu and footer load only on this page.
        ══════════════════════════════════════════════════════════════ -->
 
   <a class="mx-skip" href="#stage">Skip to the player</a>
