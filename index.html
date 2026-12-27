@@ -155,6 +155,7 @@
       const url = `${BASE_URL}/${folder}/`;
       try {
         const res  = await fetch(url);
+        if (!res.ok) throw new Error(`${url} did not load`);
         const html = await res.text();
         const doc  = new DOMParser().parseFromString(html, 'text/html');
 
@@ -165,7 +166,9 @@
                    || doc.querySelector('p')?.textContent?.trim().slice(0, 140) + '…'
                    || '';
         const date  = doc.querySelector('meta[name="date"]')?.content || '';
-        const label = doc.querySelector('meta[name="card-label"]')?.content || '';
+        // A preview is known by its title: it is listed but not counted as a feature.
+        const preview = /^coming (soon|up)\b/i.test(title);
+        const label = preview ? 'Coming soon' : (doc.querySelector('meta[name="card-label"]')?.content || '');
         const alt   = (doc.querySelector('meta[property="og:image:alt"]')?.content || title).replace(/"/g, '&quot;');
 
         // Thumb: check jpg → png → fall back to placeholder
@@ -181,9 +184,9 @@
           } catch {}
         }
 
-        return { folder, title, desc, date, thumb, url, label, alt };
+        return { folder, title, desc, date, thumb, url, label, alt, preview };
       } catch {
-        return { folder, title: `Feature ${folder}`, desc: '', date: '', thumb: PLACEHOLDER, url: `${BASE_URL}/${folder}/` };
+        return { folder, title: `Feature ${folder}`, desc: '', date: '', thumb: PLACEHOLDER, url: `${BASE_URL}/${folder}/`, failed: true };
       }
     }
 
@@ -219,12 +222,15 @@
       const grid = document.getElementById('cards-grid');
       try {
         const folders = await getArticleFolders();
-        document.getElementById('article-count').textContent =
-          `${folders.length} feature${folders.length !== 1 ? 's' : ''} published`;
+        const loading = folders.map(f => getArticleMeta(f.name));
+        const top3    = await Promise.all(loading.slice(0, 3));
+        grid.innerHTML = top3.map((m, i) => renderCard(m, i)).join('');
 
-        const top3  = folders.slice(0, 3);
-        const metas = await Promise.all(top3.map(f => getArticleMeta(f.name)));
-        grid.innerHTML = metas.map((m, i) => renderCard(m, i)).join('');
+        // The count needs every title, so it stays blank if a story did not load.
+        const metas    = await Promise.all(loading);
+        const features = metas.filter(m => !m.preview).length;
+        document.getElementById('article-count').textContent = metas.some(m => m.failed) ? ''
+          : `${features} feature${features !== 1 ? 's' : ''} published`;
       } catch (err) {
         grid.innerHTML = `
           <div class="error-state">

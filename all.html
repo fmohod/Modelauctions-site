@@ -81,7 +81,7 @@
     <div class="all-header">
       <div class="section-label-bar">
         <span class="section-label">Featured</span>
-        <span class="section-label-sub">Runway Coverage &amp; Coming Soon</span>
+        <span class="section-label-sub">Runway, photo features and what's next</span>
       </div>
       <p class="all-subtitle" id="all-subtitle">Loading archive…</p>
     </div>
@@ -150,6 +150,7 @@
       const url = `${BASE_URL}/${folder}/`;
       try {
         const res  = await fetch(url);
+        if (!res.ok) throw new Error(`${url} did not load`);
         const html = await res.text();
         const doc  = new DOMParser().parseFromString(html, 'text/html');
 
@@ -161,9 +162,12 @@
                    || '';
         const date  = doc.querySelector('meta[name="date"]')?.content || '';
 
-        return { folder, title, desc, date, url };
+        // A preview is known by its title: it is listed but not counted as a feature.
+        const preview = /^coming (soon|up)\b/i.test(title);
+
+        return { folder, title, desc, date, url, preview };
       } catch {
-        return { folder, title: `Feature ${folder}`, desc: '', date: '', url: `${BASE_URL}/${folder}/` };
+        return { folder, title: `Feature ${folder}`, desc: '', date: '', url: `${BASE_URL}/${folder}/`, failed: true };
       }
     }
 
@@ -208,9 +212,6 @@
       const list = document.getElementById('article-list');
       try {
         const folders = await getArticleFolders();
-        document.getElementById('all-subtitle').textContent =
-          `${folders.length} feature${folders.length !== 1 ? 's' : ''} in the archive`;
-
         const metas = [];
         for (let i = 0; i < folders.length; i += 5) {
           const batch   = folders.slice(i, i + 5);
@@ -219,6 +220,11 @@
           allArticles = metas;
           renderList(metas);
         }
+
+        // The count needs every title, so it stays blank if a story did not load.
+        const features = metas.filter(m => !m.preview).length;
+        document.getElementById('all-subtitle').textContent = metas.some(m => m.failed) ? ''
+          : `${features} feature${features !== 1 ? 's' : ''} in the archive`;
       } catch (err) {
         list.innerHTML = `<div class="error-state"><p>The stories didn't load. Please refresh the page.</p></div>`;
         document.getElementById('all-subtitle').textContent = '';
