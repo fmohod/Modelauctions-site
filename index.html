@@ -22,6 +22,23 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Model Auctions",
+  "url": "https://modelauctions.net/",
+  "logo": "https://modelauctions.net/assets/logo.png",
+  "description": "Fashion in Houston: runway coverage, photo features and the people who make them.",
+  "foundingDate": "2021",
+  "areaServed": "Houston, Texas",
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "Cadenza Arthouse",
+    "url": "https://cadenzaarthouse.com/"
+  }
+}
+  </script>
 </head>
 <body>
 
@@ -50,7 +67,7 @@
         </div>
         <div class="masthead-flag-right">
           <span id="live-date" class="masthead-date"></span>
-          <span id="article-count" class="masthead-count"></span>
+          <span id="article-count" class="masthead-count">3 features published</span>
         </div>
       </div>
 
@@ -85,11 +102,49 @@
         <span class="section-label-sub">Runway, photo features and what's next</span>
       </div>
 
-      <div class="cards-grid" id="cards-grid">
-        <!-- Skeleton loaders -->
-        <div class="card skeleton"></div>
-        <div class="card skeleton"></div>
-        <div class="card skeleton"></div>
+      <div class="cards-grid" id="cards-grid" data-stories="0005,0004,0003">
+        <article class="card card-1">
+          <a href="https://modelauctions.net/0005/" class="card-image-link">
+            <div class="card-image">
+              <img src="https://modelauctions.net/0005/thumb.jpg" alt="Tisharra Thompson in a close portrait at the water’s edge, hair lifted by the wind, looking into the camera. A line of rocks runs out into the water behind." loading="lazy">
+              <div class="card-label">Featured</div>
+            </div>
+          </a>
+          <div class="card-body">
+            <time>December 24, 2026</time>
+            <h2><a href="https://modelauctions.net/0005/">Texas: Fashion Destination</a></h2>
+            <p>38 pictures of Tisharra Thompson from three sessions in Texas, in clothes from her own wardrobe, ending at Sylvan Beach in La Porte.</p>
+            <a href="https://modelauctions.net/0005/" class="read-link">Read the Feature →</a>
+          </div>
+        </article>
+        <article class="card card-2">
+          <a href="https://modelauctions.net/0004/" class="card-image-link">
+            <div class="card-image">
+              <img src="https://modelauctions.net/0004/thumb.jpg" alt="Coming soon to Model Auctions: Boss Lady. Under the hood. In front of the lens. She crouches in front of a car with a wrench on the pavement beside her." loading="lazy">
+              <div class="card-label">Coming soon</div>
+            </div>
+          </a>
+          <div class="card-body">
+            <time>December 14, 2026</time>
+            <h2><a href="https://modelauctions.net/0004/">Coming Soon: Boss Lady</a></h2>
+            <p>Coming soon to Model Auctions: Boss Lady. Her customers know her work. Soon you'll know her story.</p>
+            <a href="https://modelauctions.net/0004/" class="read-link">See What Is Coming →</a>
+          </div>
+        </article>
+        <article class="card card-3">
+          <a href="https://modelauctions.net/0003/" class="card-image-link">
+            <div class="card-image">
+              <img src="https://modelauctions.net/0003/thumb.jpg" alt="Coming Up on Model Auctions: Canvas 2 Catwalk, Art Hall, Interviews, More. A model in a black jacket turns on the runway, long blond braids flying out in a blur." loading="lazy">
+              <div class="card-label">Coming soon</div>
+            </div>
+          </a>
+          <div class="card-body">
+            <time>November 24, 2026</time>
+            <h2><a href="https://modelauctions.net/0003/">Coming Up: Canvas 2 Catwalk, Art Hall and More</a></h2>
+            <p>What Model Auctions is working on: photographs and film from Canvas 2 Catwalk: Ode to Basquiat, a feature on Art Hall of The Art Districtt, long interviews, and more Houston runways.</p>
+            <a href="https://modelauctions.net/0003/" class="read-link">See What Is Coming →</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -218,13 +273,21 @@
         </article>`;
     }
 
+    // True when the element was served already holding exactly these stories, so there is nothing to redraw.
+    function alreadyShows(id, items) {
+      const el = document.getElementById(id);
+      const heads = [...el.querySelectorAll('h2, h3')].map(h => h.textContent.trim());
+      return el.dataset.stories === items.map(m => m.folder).join(',')
+          && heads.length === items.length && heads.every((t, i) => t === items[i].title);
+    }
+
     async function init() {
       const grid = document.getElementById('cards-grid');
       try {
         const folders = await getArticleFolders();
         const loading = folders.map(f => getArticleMeta(f.name));
         const top3    = await Promise.all(loading.slice(0, 3));
-        grid.innerHTML = top3.map((m, i) => renderCard(m, i)).join('');
+        if (!alreadyShows('cards-grid', top3)) grid.innerHTML = top3.map((m, i) => renderCard(m, i)).join('');
 
         // The count needs every title, so it stays blank if a story did not load.
         const metas    = await Promise.all(loading);

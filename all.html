@@ -83,19 +83,69 @@
         <span class="section-label">Featured</span>
         <span class="section-label-sub">Runway, photo features and what's next</span>
       </div>
-      <p class="all-subtitle" id="all-subtitle">Loading archive…</p>
+      <p class="all-subtitle" id="all-subtitle">3 features in the archive</p>
     </div>
 
     <div class="search-bar">
       <input type="text" id="search-input" placeholder="Filter features…" autocomplete="off">
     </div>
 
-    <div class="article-list" id="article-list">
-      <div class="list-skeleton"></div>
-      <div class="list-skeleton"></div>
-      <div class="list-skeleton"></div>
-      <div class="list-skeleton"></div>
-      <div class="list-skeleton"></div>
+    <div class="article-list" id="article-list" data-stories="0005,0004,0003,0002,0001">
+      <a href="https://modelauctions.net/0005/" class="list-item">
+        <div class="list-num">01</div>
+        <div class="list-body">
+          <h3>Texas: Fashion Destination</h3>
+          <p>38 pictures of Tisharra Thompson from three sessions in Texas, in clothes from her own wardrobe, ending at Sylvan Beach in La Porte.</p>
+        </div>
+        <div class="list-right">
+          <time>Dec 24, 2026</time>
+          <span class="list-arrow">→</span>
+        </div>
+      </a>
+      <a href="https://modelauctions.net/0004/" class="list-item">
+        <div class="list-num">02</div>
+        <div class="list-body">
+          <h3>Coming Soon: Boss Lady</h3>
+          <p>Coming soon to Model Auctions: Boss Lady. Her customers know her work. Soon you'll know her story.</p>
+        </div>
+        <div class="list-right">
+          <time>Dec 14, 2026</time>
+          <span class="list-arrow">→</span>
+        </div>
+      </a>
+      <a href="https://modelauctions.net/0003/" class="list-item">
+        <div class="list-num">03</div>
+        <div class="list-body">
+          <h3>Coming Up: Canvas 2 Catwalk, Art Hall and More</h3>
+          <p>What Model Auctions is working on: photographs and film from Canvas 2 Catwalk: Ode to Basquiat, a feature on Art Hall of The Art Districtt, long interviews, and more Houston runways.</p>
+        </div>
+        <div class="list-right">
+          <time>Nov 24, 2026</time>
+          <span class="list-arrow">→</span>
+        </div>
+      </a>
+      <a href="https://modelauctions.net/0002/" class="list-item">
+        <div class="list-num">04</div>
+        <div class="list-body">
+          <h3>From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose</h3>
+          <p>Founder Perla Lugo's inaugural Houston Fashion Summit brought local designers, three industry panels and an eleven-vendor market to The Event Place on July 18, 2026 — a survivor-centered benefit that pledged half its proceeds to the Hearts of Grace Foundation and The Transparent Closet.</p>
+        </div>
+        <div class="list-right">
+          <time>Jul 18, 2026</time>
+          <span class="list-arrow">→</span>
+        </div>
+      </a>
+      <a href="https://modelauctions.net/0001/" class="list-item">
+        <div class="list-num">05</div>
+        <div class="list-body">
+          <h3>No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour</h3>
+          <p>The Art Districtt's sold-out No Shade Fashion Show brought a Derby-themed runway, a lineup of Houston designers and a live Be Someone art reveal to Sanman Studios in a celebration of creativity without comparison.</p>
+        </div>
+        <div class="list-right">
+          <time>Jul 18, 2026</time>
+          <span class="list-arrow">→</span>
+        </div>
+      </a>
     </div>
 
   </main>
@@ -208,6 +258,14 @@
       ));
     });
 
+    // True when the element was served already holding exactly these stories, so there is nothing to redraw.
+    function alreadyShows(id, items) {
+      const el = document.getElementById(id);
+      const heads = [...el.querySelectorAll('h2, h3')].map(h => h.textContent.trim());
+      return el.dataset.stories === items.map(m => m.folder).join(',')
+          && heads.length === items.length && heads.every((t, i) => t === items[i].title);
+    }
+
     async function init() {
       const list = document.getElementById('article-list');
       try {
@@ -218,8 +276,9 @@
           const results = await Promise.all(batch.map(f => getArticleMeta(f.name)));
           metas.push(...results);
           allArticles = metas;
-          renderList(metas);
+          if (!list.dataset.stories) renderList(metas);
         }
+        if (!alreadyShows('article-list', metas)) renderList(metas);
 
         // The count needs every title, so it stays blank if a story did not load.
         const features = metas.filter(m => !m.preview).length;

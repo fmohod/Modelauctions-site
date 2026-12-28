@@ -58,7 +58,9 @@ the folder name, and a self `canonical`. A page may name
 its homepage card with `<meta name="card-label" content="Coming Soon">`.
 
 **`sitemap.xml` is the list of stories.** The home page and Featured read it, so a story missing from it does not
-show on either, and anything that rewrites the file must keep every story's line. A slideshow's photos are listed
+show on either, and anything that rewrites the file must keep every story's line. Both pages also hold their list
+in the HTML itself, for readers that do not run scripts (AI crawlers among them), so a new, renamed or removed story
+changes `index.html` and `all.html` in the same push; the script redraws a list that no longer matches. A slideshow's photos are listed
 in the story's own page, one `<img>` line each.
 
 **`thumb.jpg` is 16:10, because the homepage card is.** The card frame is `aspect-ratio: 16 / 10`
