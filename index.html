@@ -287,14 +287,19 @@
         const folders = await getArticleFolders();
         const loading = folders.map(f => getArticleMeta(f.name));
         const top3    = await Promise.all(loading.slice(0, 3));
-        if (!alreadyShows('cards-grid', top3)) grid.innerHTML = top3.map((m, i) => renderCard(m, i)).join('');
+        // A story that did not load has no picture or description, so the served cards stay as they are.
+        const keep    = grid.dataset.stories && top3.some(m => m.failed);
+        if (!keep && !alreadyShows('cards-grid', top3)) grid.innerHTML = top3.map((m, i) => renderCard(m, i)).join('');
 
-        // The count needs every title, so it stays blank if a story did not load.
+        // The count needs every title, so the served count stays if a story did not load.
         const metas    = await Promise.all(loading);
+        if (metas.some(m => m.failed)) return;
         const features = metas.filter(m => !m.preview).length;
-        document.getElementById('article-count').textContent = metas.some(m => m.failed) ? ''
-          : `${features} feature${features !== 1 ? 's' : ''} published`;
+        document.getElementById('article-count').textContent =
+          `${features} feature${features !== 1 ? 's' : ''} published`;
       } catch (err) {
+        // The page was served with its list, so a failed load leaves that list alone.
+        if (grid.dataset.stories) { console.error(err); return; }
         grid.innerHTML = `
           <div class="error-state">
             <p>The stories didn't load. <a href="all.html">See all features</a>.</p>

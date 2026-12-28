@@ -183,6 +183,8 @@
     const BASE_URL = 'https://modelauctions.net';
 
     let allArticles = [];
+    let allLoaded = false;   // true once every story has loaded
+    const servedList = document.getElementById('article-list').innerHTML;
 
     document.getElementById('live-date').textContent =
       new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
@@ -252,9 +254,13 @@
 
     document.getElementById('search-input').addEventListener('input', e => {
       const q = e.target.value.toLowerCase().trim();
-      if (!q) { renderList(allArticles); return; }
-      renderList(allArticles.filter(a =>
-        a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)
+      if (!q) {
+        if (allLoaded) renderList(allArticles);
+        else document.getElementById('article-list').innerHTML = servedList;
+        return;
+      }
+      renderList(allArticles.filter(a => !a.failed && (
+        a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q))
       ));
     });
 
@@ -278,6 +284,9 @@
           allArticles = metas;
           if (!list.dataset.stories) renderList(metas);
         }
+        // A story that did not load has no title or description, so the served list and count stay as they are.
+        if (list.dataset.stories && metas.some(m => m.failed)) return;
+        allLoaded = true;
         if (!alreadyShows('article-list', metas)) renderList(metas);
 
         // The count needs every title, so it stays blank if a story did not load.
@@ -285,6 +294,12 @@
         document.getElementById('all-subtitle').textContent = metas.some(m => m.failed) ? ''
           : `${features} feature${features !== 1 ? 's' : ''} in the archive`;
       } catch (err) {
+        // The page was served with its list, so a failed load leaves that list alone. There is nothing to filter.
+        if (list.dataset.stories) {
+          document.querySelector('.search-bar').style.display = 'none';
+          console.error(err);
+          return;
+        }
         list.innerHTML = `<div class="error-state"><p>The stories didn't load. Please refresh the page.</p></div>`;
         document.getElementById('all-subtitle').textContent = '';
         console.error(err);
